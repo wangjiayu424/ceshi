@@ -1,0 +1,17 @@
+name: CI Failure Test
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Always Fail Step
+        run: |
+          echo "This step will always fail to test P0 notification"
+          exit 1  # 这行让 workflow 失败
+      
+      - name: This step won't run
+        run: echo "This won't execute because previous step failed"
