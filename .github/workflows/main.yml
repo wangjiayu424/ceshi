@@ -10,7 +10,7 @@ jobs:
       
       - name: Always Fail Step
         run: |
-          echo "This step will always fail to test P0 notification"
+          echo "This step will always fail to test P0 notifcation"
           exit 1  # 这行让 workflow 失败
       
       - name: This step won't run
